@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ระบบบันทึกรายรับ - รายจ่าย</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        button {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .summary-box {
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            background: #f3f4f6;
+        }
+
+        .income {
+            color: green;
+        }
+
+        .expense {
+            color: red;
+        }
+
+        .balance {
+            color: blue;
+        }
+
+        ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .delete-btn {
+            width: auto;
+            background: #dc2626;
+            padding: 6px 12px;
+            margin: 0;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+
+        @media (max-width: 600px) {
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            li {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>ระบบบันทึกรายรับ - รายจ่าย</h1>
+
+    <!-- ฟอร์ม -->
+    <form id="transactionForm">
+
+        <div class="form-group">
+            <label for="title">ชื่อรายการ</label>
+            <input
+                type="text"
+                id="title"
+                required
+                maxlength="50"
+                placeholder="เช่น ค่าอาหาร"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="amount">จำนวนเงิน</label>
+            <input
+                type="number"
+                id="amount"
+                required
+                min="1"
+                placeholder="เช่น 100"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="date">วันที่</label>
+            <input
+                type="date"
+                id="date"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="time">เวลา</label>
+            <input
+                type="time"
+                id="time"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="type">ประเภทรายการ</label>
+
+            <select id="type" required>
+                <option value="">-- เลือกประเภท --</option>
+                <option value="income">รายรับ</option>
+                <option value="expense">รายจ่าย</option>
+            </select>
+        </div>
+
+        <button type="submit">
+            เพิ่มรายการ
+        </button>
+
+    </form>
+
+
+    <!-- สรุปยอด -->
+    <div class="summary">
+
+        <div class="summary-box">
+            <h3>รายรับรวม</h3>
+            <p id="totalIncome" class="income">0 บาท</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>รายจ่ายรวม</h3>
+            <p id="totalExpense" class="expense">0 บาท</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>ยอดคงเหลือ</h3>
+            <p id="balance" class="balance">0 บาท</p>
+        </div>
+
+    </div>
+
+
+    <!-- รายการทั้งหมด -->
+    <h2>รายการทั้งหมด</h2>
+
+    <ul id="transactionList"></ul>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
